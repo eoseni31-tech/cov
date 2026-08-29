@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Continuum — Post-discharge product intelligence for health-tech teams</title>
+<meta name="description" content="Continuum helps health-tech teams identify where the patient journey breaks after discharge — where follow-through gets lost, responsibilities become unclear, and product visibility ends.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Continuum — Post-discharge product intelligence for health-tech teams">
+<meta property="og:description" content="A working concept demonstrating how I audit health-tech products for where care visibility, ownership, and follow-through break down after discharge.">
+<meta property="og:url" content="https://continuum.emmanuellaoseni.com">
+<meta property="og:image" content="https://continuum.emmanuellaoseni.com/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Continuum — Post-discharge product intelligence for health-tech teams">
+<meta name="twitter:description" content="Where does care go after a patient is discharged? Continuum maps the gap.">
+<meta name="twitter:image" content="https://continuum.emmanuellaoseni.com/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f6f1;--paper:#fff;--ink:#151a18;--muted:#69736d;--line:#dce1db;
+  --green:#117866;--green2:#0b5e51;--gold:#b38b42;--goldbg:#fbf2dc;--dark:#1b211e;
+  --serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",Arial,sans-serif;--mono:"IBM Plex Mono",monospace;
+  --shadow:0 20px 60px rgba(20,35,28,.10);
+  --shadow-lg:0 40px 100px -20px rgba(11,32,26,.28),0 14px 34px -10px rgba(11,32,26,.16);
+  --shadow-gold:0 18px 44px -14px rgba(179,139,66,.42);
+  --shadow-green:0 18px 44px -14px rgba(17,120,102,.38);
+  --grad-emerald:linear-gradient(135deg,#15947f 0%,var(--green) 46%,var(--green2) 100%);
+  --grad-gold:linear-gradient(135deg,#cda15a 0%,var(--gold) 55%,#8f6a2e 100%);
+  --grad-paper:linear-gradient(180deg,#ffffff 0%,#fbfbf8 100%);
+  --grad-dark:radial-gradient(ellipse 70% 60% at 20% -10%,rgba(21,148,127,.30),transparent 60%),radial-gradient(ellipse 55% 55% at 100% 0%,rgba(205,161,90,.16),transparent 62%),linear-gradient(160deg,#1b211e 0%,#141917 55%,#0f1311 100%);
+  --ease:cubic-bezier(.16,1,.3,1)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{text-decoration:none;color:inherit}
+::selection{background:rgba(17,120,102,.22);color:var(--ink)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1220px,calc(100% - 56px));margin:auto;position:relative}
+.reveal{opacity:1;transform:translateY(0);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+.nav{position:fixed;z-index:100;top:0;left:0;right:0;height:76px;background:rgba(247,248,244,.86);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid rgba(21,26,24,.08);display:flex;align-items:center;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 12px 30px -20px rgba(20,35,28,.25)}
+.navin{width:min(1220px,calc(100% - 56px));margin:auto;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:32px;height:32px;border-radius:8px;background:linear-gradient(160deg,#232b27,var(--ink));color:white;display:grid;place-items:center;font-weight:700;box-shadow:0 6px 16px -4px rgba(21,26,24,.55),inset 0 1px 0 rgba(255,255,255,.14)}
+.brand b{font:600 21px var(--serif);background:linear-gradient(120deg,var(--ink) 30%,var(--green2) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.links{display:flex;gap:26px;font-size:12px;color:var(--muted)}
+.links a{position:relative;padding:4px 0;transition:color .25s var(--ease)}
+.links a:after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--grad-gold);transition:right .3s var(--ease)}
+.links a:hover{color:var(--ink)}.links a:hover:after{right:0}
+.navcta{background:var(--grad-emerald);color:#fff;border-radius:8px;padding:11px 16px;font-size:11px;font-weight:700;box-shadow:var(--shadow-green);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.navcta:hover{transform:translateY(-1px);box-shadow:0 22px 50px -14px rgba(17,120,102,.5)}
+.menub{display:none;border:0;background:none;font-size:23px}
+
+.hero{position:relative;padding:150px 0 85px;overflow:hidden;background:
+  radial-gradient(ellipse 62% 75% at 10% -8%,rgba(21,148,127,.20),transparent 62%),
+  radial-gradient(ellipse 52% 60% at 96% -6%,rgba(205,161,90,.20),transparent 64%),
+  radial-gradient(ellipse 80% 50% at 50% 115%,rgba(11,94,81,.10),transparent 60%),
+  linear-gradient(150deg,#eaf1ec 0%,#fbfaf7 45%,#e7edea 100%)}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.5),transparent 40%);pointer-events:none;mix-blend-mode:overlay}
+.heroGrid{display:grid;grid-template-columns:1.15fr .85fr;gap:75px;align-items:end;position:relative}
+.eyebrow,.kicker{font:700 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;background:var(--grad-emerald);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font:600 clamp(53px,7vw,88px)/.97 var(--serif);letter-spacing:-.045em;margin:18px 0 27px;background:linear-gradient(160deg,var(--ink) 45%,#2c3833 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;line-height:1.75;color:#4c5751;max-width:780px}
+.lead strong{color:var(--ink)}
+.actions{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 19px;border-radius:8px;font-size:12px;font-weight:700;transition:transform .28s var(--ease),box-shadow .28s var(--ease),filter .28s var(--ease)}
+.btn.primary{background:var(--grad-emerald);color:white;box-shadow:var(--shadow-green);position:relative}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 26px 54px -14px rgba(17,120,102,.5);filter:saturate(1.08)}
+.btn.secondary{padding-left:1px;padding-right:1px;border-bottom:1px solid var(--gold);border-radius:0;background:linear-gradient(0deg,var(--gold),var(--gold)) left bottom/0% 1px no-repeat}
+.btn.secondary:hover{color:var(--green2)}
+.heroPanel{background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.72));border:1px solid rgba(255,255,255,.9);border-radius:16px;padding:27px;box-shadow:var(--shadow-lg);backdrop-filter:blur(6px)}
+.miniLabel{font:700 9px var(--mono);color:#7a837e;letter-spacing:.13em}
+.pipeline{margin-top:23px}
+.pstep{display:grid;grid-template-columns:25px 1fr;gap:12px;position:relative;padding-bottom:21px}
+.pstep:last-child{padding-bottom:0}
+.pstep:before{content:"";position:absolute;left:7px;top:14px;bottom:0;width:1px;background:linear-gradient(180deg,#c9d0ca,transparent)}
+.pstep:last-child:before{display:none}
+.pdot{width:15px;height:15px;border:2px solid #c9d0ca;background:white;border-radius:50%;z-index:1;transition:box-shadow .3s var(--ease)}
+.pstep.done .pdot{background:var(--grad-emerald);border-color:var(--green)}
+.pstep.active .pdot{border-color:var(--gold);box-shadow:0 0 0 5px rgba(179,139,66,.16)}
+.pstep h3{margin:0 0 3px;font-size:12px}
+.pstep p{margin:0;color:var(--muted);font-size:10px;line-height:1.55}
+
+.section{padding:96px 0;position:relative}
+.white{background:var(--grad-paper)}
+.two{display:grid;grid-template-columns:.72fr 1.28fr;gap:90px}
+.rail{position:sticky;top:105px}
+.railTitle{font:700 9px var(--mono);letter-spacing:.13em;background:var(--grad-emerald);-webkit-background-clip:text;background-clip:text;color:transparent}
+.railLine{width:1px;height:105px;background:linear-gradient(180deg,var(--gold),var(--line));margin:18px 0}
+.rail p{max-width:230px;color:var(--muted);font-size:13px;line-height:1.65}
+.copy h2,.section h2{font:600 clamp(38px,4.4vw,58px)/1.05 var(--serif);letter-spacing:-.035em;margin:10px 0 20px}
+.copy p{font-size:16px;line-height:1.85;color:#4e5852;margin:0 0 20px}
+.callout{margin-top:30px;padding:26px 29px;background:linear-gradient(120deg,var(--goldbg) 0%,#fdf7e8 100%);border-left:3px solid;border-image:var(--grad-gold) 1;border-radius:0 12px 12px 0;box-shadow:0 18px 40px -22px rgba(179,139,66,.5)}
+.callout b{font:600 24px/1.4 var(--serif)}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:42px}
+.card{background:linear-gradient(160deg,#fff,var(--bg) 130%);border:1px solid var(--line);border-radius:14px;padding:26px;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease);position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0;background:var(--grad-emerald);opacity:0;transition:opacity .35s var(--ease);z-index:0}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:#a9c6bc}
+.card>*{position:relative;z-index:1}
+.num{font:700 9px var(--mono);color:var(--green)}
+.card h3{font:600 21px var(--serif);margin:27px 0 9px}
+.card p{font-size:11.5px;line-height:1.7;color:var(--muted);margin:0}
+.sectionIntro{font-size:17px;line-height:1.75;color:var(--muted);max-width:800px}
+
+.engine{background:var(--grad-dark);color:#fff;position:relative}
+.engine:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(0,0,0,.25));pointer-events:none}
+.engineGrid{display:grid;grid-template-columns:.75fr 1.25fr;gap:70px;align-items:center;position:relative}
+.engine p{color:#b8c0bb;font-size:15px;line-height:1.8}
+.stateBox{border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:22px;background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 30px 70px -30px rgba(0,0,0,.6)}
+.states{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.state{min-height:128px;border:1px solid rgba(255,255,255,.11);border-radius:10px;padding:14px;background:linear-gradient(160deg,rgba(255,255,255,.05),transparent);transition:border-color .3s var(--ease),background .3s var(--ease)}
+.state:hover{border-color:rgba(205,161,90,.5);background:linear-gradient(160deg,rgba(205,161,90,.10),transparent)}
+.state .num{color:#9ab7ab}
+.state h3{font:600 16px var(--serif);margin:20px 0 6px}
+.state p{font-size:9px;line-height:1.5;margin:0;color:#b8c0bb}
+
+.integration{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:42px}
+.intcard{border:1px solid var(--line);border-radius:14px;padding:26px;background:var(--grad-paper);box-shadow:0 24px 60px -34px rgba(20,35,28,.35)}
+.intcard h3{font:600 22px var(--serif);margin:0 0 8px}
+.intcard p{font-size:12px;line-height:1.7;color:var(--muted);margin:0}
+.stack{margin-top:18px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:flex;justify-content:space-between;gap:20px;padding:17px 18px;border-bottom:1px solid var(--line);font-size:11px;background:#fff;transition:background .25s var(--ease)}
+.row:last-child{border:0}
+.row span{font:700 8px var(--mono);letter-spacing:.1em;color:var(--green);text-transform:uppercase}
+.row.highlight{background:linear-gradient(120deg,#eef5f1,#e6f2ec)}
+
+.thesis{background:linear-gradient(160deg,#eef1ed,#e6ece6)}
+.thesisBox{display:flex;justify-content:space-between;gap:40px;align-items:center;border:1px solid var(--line);border-radius:16px;background:var(--grad-paper);padding:34px;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+.thesisBox:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 100% at 0% 0%,rgba(17,120,102,.08),transparent 60%),radial-gradient(ellipse 50% 100% at 100% 100%,rgba(179,139,66,.10),transparent 60%);pointer-events:none}
+.thesisBox h3{font:600 28px var(--serif);margin:0 0 8px}
+.thesisBox p{font-size:12px;line-height:1.65;color:var(--muted);margin:0;max-width:700px}
+
+.workspace{padding:90px 0;background:linear-gradient(180deg,#f5f6f1,#eef1eb)}
+.workspaceHead{max-width:800px;margin-bottom:28px}
+.frame{width:100%;height:930px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:var(--shadow-lg)}
+.demoNote{font:500 9px var(--mono);color:#7a837e;margin-top:12px}
+
+footer{background:var(--grad-dark);color:#fff;padding:64px 0;position:relative}
+.foot{display:flex;justify-content:space-between;gap:40px;align-items:flex-end}
+.footBrand{font:600 30px var(--serif);background:linear-gradient(120deg,#fff,#cfe3db);-webkit-background-clip:text;background-clip:text;color:transparent}
+.foot p{font-size:12px;line-height:1.7;color:#aeb7b1;max-width:560px;margin:8px 0 0}
+.footlinks{display:flex;gap:18px;font-size:11px}
+.footlinks a{color:#e2e6e3;transition:color .25s var(--ease)}
+.footlinks a:hover{color:#cda15a}
+.mobile{display:none}
+@media(max-width:950px){.links{display:none}.menub{display:block}.heroGrid,.two,.engineGrid{grid-template-columns:1fr}.rail{position:static}.cards{grid-template-columns:1fr 1fr}.states{grid-template-columns:repeat(3,1fr)}.integration{grid-template-columns:1fr}.thesisBox{display:block}.thesisBox .actions{margin-top:22px}}
+@media(max-width:650px){.wrap,.navin{width:calc(100% - 34px)}.nav{height:68px}.navcta{display:none}.hero{padding:112px 0 58px}h1{font-size:48px}.lead{font-size:15px}.section,.workspace{padding:64px 0}.cards{grid-template-columns:1fr}.states{grid-template-columns:1fr 1fr}.frame{height:720px}.foot{display:block}.footlinks{margin-top:25px}.mobile{position:fixed;z-index:110;top:70px;left:17px;right:17px;background:var(--grad-dark);color:#fff;border-radius:12px;padding:10px;box-shadow:0 25px 70px rgba(0,0,0,.35)}.mobile a{display:block;padding:12px;font-size:12px}}
+
+
+<style>
+.solutionCta{margin-top:40px;padding:28px 32px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,#fff 0%,#f6f8f4 100%);display:flex;align-items:center;justify-content:space-between;gap:30px;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+.solutionCta:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 120% at 100% 0%,rgba(179,139,66,.10),transparent 60%);pointer-events:none}
+.solutionCta strong{font:600 24px var(--serif);color:var(--ink);position:relative}
+.solutionCta p{margin:6px 0 0;font-size:12px;line-height:1.6;color:var(--muted);position:relative}
+@media(max-width:650px){.solutionCta{display:block}.solutionCta .btn{margin-top:18px}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="navin">
+<a class="brand" href="#top"><span class="logo">C</span><b>Continuum</b></a>
+<div class="links"><a href="#gap">The gap</a><a href="#why">Why Continuum</a><a href="#solution">The approach</a><a href="#engine">Technical thesis</a><a href="#fit">What I look for</a><a href="https://product.emmanuellaoseni.com" target="_blank" rel="noopener noreferrer">Specifications</a></div>
+<a class="navcta" href="#work">Work with me →</a>
+<button class="menub" onclick="document.getElementById('mobile').style.display=document.getElementById('mobile').style.display==='block'?'none':'block'">☰</button>
+</div></nav>
+<div id="mobile" class="mobile"><a href="#gap" onclick="this.parentElement.style.display='none'">The gap</a><a href="#why" onclick="this.parentElement.style.display='none'">Why Continuum</a><a href="#solution" onclick="this.parentElement.style.display='none'">The approach</a><a href="#engine" onclick="this.parentElement.style.display='none'">Technical thesis</a><a href="#fit" onclick="this.parentElement.style.display='none'">What I look for</a><a href="#work" onclick="this.parentElement.style.display='none'">Work with me</a><a href="https://product.emmanuellaoseni.com" target="_blank" rel="noopener noreferrer">Specifications</a></div>
+
+<main id="top">
+<section class="hero"><div class="wrap heroGrid"><div>
+<div class="eyebrow">Post-discharge product intelligence for health-tech teams</div>
+<h1>The patient left the hospital. Did your product leave with them?</h1>
+<p class="lead"><strong>I help health-tech founders identify where the patient journey breaks after discharge</strong> — where follow-through gets lost, responsibilities become unclear, and their product loses visibility into what happens next.</p>
+<p class="demoNote" style="margin-top:18px">A self-built concept demonstrating how I audit and design for this gap — not a live clinical product.</p>
+<div class="actions"><a class="btn primary" href="https://product.emmanuellaoseni.com" target="_blank" rel="noopener noreferrer">View product specifications →</a><a class="btn secondary" href="https://www.linkedin.com/in/emmanuella-oseni-aa051a295" target="_blank" rel="noopener noreferrer">Request a Post-Discharge Product Audit →</a></div>
+</div>
+<aside class="heroPanel"><div class="miniLabel">THE CARE COMPLETION ENGINE</div><div class="pipeline">
+<div class="pstep done"><span class="pdot"></span><div><h3>Clinical intent</h3><p>Your system records what should happen.</p></div></div>
+<div class="pstep done"><span class="pdot"></span><div><h3>Obligation</h3><p>Discharge actions become structured objects.</p></div></div>
+<div class="pstep active"><span class="pdot"></span><div><h3>Evidence</h3><p>Completion is evaluated against available signals.</p></div></div>
+<div class="pstep"><span class="pdot"></span><div><h3>Exception</h3><p>Missed or uncertain milestones become actionable.</p></div></div>
+<div class="pstep"><span class="pdot"></span><div><h3>Resolution</h3><p>The loop closes through the appropriate workflow.</p></div></div>
+</div></aside></div></section>
+
+<section class="section white" id="gap"><div class="wrap two reveal"><aside class="rail"><div class="railTitle">01 / THE OPERATIONAL GAP</div><div class="railLine"></div><p>The problem appears after the encounter, when care becomes asynchronous and harder for your platform to see.</p></aside><div class="copy">
+<h2>Clinical intent is documented perfectly inside your system.</h2>
+<p>But the moment a patient leaves the clinic, care delivery can drop into a black box.</p>
+<p>Your platform may already manage records, encounters, scheduling, clinical workflows, patient engagement, or other parts of the hospital journey. Yet the discharge plan creates a new set of real-world obligations outside that active environment.</p>
+<p>Tracking what happens next means managing asynchronous, unverified human data: deadlines, evidence, exceptions, ownership, clinical boundaries, and changing states.</p>
+<div class="callout"><b>How do you know what happened after the patient left?</b></div>
+</div></div></section>
+
+<section class="section" id="why"><div class="wrap two reveal">
+<aside class="rail"><div class="railTitle">02 / WHY CONTINUUM</div><div class="railLine"></div><p>A lens for one specific question, not a replacement for product strategy.</p></aside>
+<div class="copy">
+<h2>Why Continuum?</h2>
+<p>I built Continuum as a lens for examining the post-discharge journey. It gives me a structured way to trace what was intended, what needs to happen next, what evidence exists, where the journey can break, who needs to respond, and what brings the loop to a close.</p>
+<p>It is a framework specifically for examining care continuity beyond the clinical encounter.</p>
+<p>Continuum isn't meant to replace product strategy. It focuses on a specific question within health-tech:</p>
+<p><strong>What happens to care after the clinical encounter ends?</strong></p>
+</div></div></section>
+
+<section class="section white" id="solution"><div class="wrap reveal">
+<div class="kicker">03 / THE APPROACH</div><h2>I look at what happens after the clinical encounter.</h2><p class="sectionIntro">Your product may already handle the clinical encounter beautifully. But what happens when the patient leaves?</p><p class="sectionIntro" style="margin-top:18px">I audit the existing journey to understand what the patient is expected to do next, who owns each step, what tells your system that it happened, and what happens when it doesn’t. The goal isn’t to replace your product. It’s to uncover the gaps your team may be too close to see.</p>
+<div class="cards">
+<article class="card"><div class="num">01 / JOURNEY</div><h3>Where does the patient go next?</h3><p>Map the transition from discharge into everyday care and identify where friction or drop-off can occur.</p></article>
+<article class="card"><div class="num">02 / FOLLOW-THROUGH</div><h3>How does your product know what happened?</h3><p>Examine whether medications, appointments, tests, referrals and other care obligations remain visible after discharge.</p></article>
+<article class="card"><div class="num">03 / EXCEPTIONS</div><h3>What happens when the expected path breaks?</h3><p>Identify missed steps, unclear ownership and situations where the product has no clear next action.</p></article>
+</div>
+<div class="solutionCta">
+  <div>
+    <strong>Looking to extend your platform beyond discharge?</strong>
+    <p>Let's explore where Continuum fits into your existing product.</p>
+  </div>
+  <a class="btn primary" href="https://www.linkedin.com/in/emmanuella-oseni-aa051a295" target="_blank" rel="noopener noreferrer">Request a Post-Discharge Product Audit →</a>
+</div>
+</div></section>
+
+<section class="section engine" id="engine"><div class="wrap engineGrid reveal"><div>
+<div class="kicker" style="color:#9ab7ab">04 / TECHNICAL THESIS</div>
+<h2>The architecture of certainty.</h2>
+<p>Post-discharge follow-through is not a checklist. It is a stateful workflow with incomplete evidence, timeouts, exceptions and clinical authority boundaries.</p>
+<p>Continuum handles the specialized backend logic required to represent that reality.</p>
+<p style="font-family:var(--mono);color:#e4c77f">Intent → Obligation → Evidence → Exception → Review → Resolution</p>
+<a class="btn primary" href="https://product.emmanuellaoseni.com" target="_blank" rel="noopener noreferrer">Explore the full blueprint →</a>
+</div>
+<div class="stateBox"><div class="states">
+<div class="state"><div class="num">01</div><h3>Intent</h3><p>What was intended?</p></div>
+<div class="state"><div class="num">02</div><h3>Obligation</h3><p>What must happen?</p></div>
+<div class="state"><div class="num">03</div><h3>Evidence</h3><p>What proves it?</p></div>
+<div class="state"><div class="num">04</div><h3>Exception</h3><p>Where did it break?</p></div>
+<div class="state"><div class="num">05</div><h3>Review</h3><p>Who needs to act?</p></div>
+<div class="state"><div class="num">06</div><h3>Resolution</h3><p>What closes it?</p></div>
+</div></div></div></section>
+
+<section class="section white" id="fit"><div class="wrap reveal">
+<div class="kicker">05 / WHAT I LOOK FOR</div><h2>I look beyond the interface.</h2><p class="sectionIntro">A strong post-discharge experience is not only about screens. I examine the underlying workflow: what changes state, who owns each step, what evidence exists, what happens when the expected path breaks, and how completion becomes visible.</p>
+<div class="integration">
+<div class="intcard"><h3>State transitions.</h3><p>Where does the patient move from “discharged” to “next action required,” and what does your product actually know at each point?</p><div class="stack"><div class="row">Your existing health-tech platform <span>core system</span></div><div class="row highlight">Continuum post-discharge layer <span>operational layer</span></div><div class="row">Care teams & workflows <span>action</span></div></div></div>
+<div class="intcard"><h3>Ownership & exceptions.</h3><p>Who owns the next step, what happens when it is missed, and does your product give the right person a clear next action?</p><div class="stack"><div class="row">Clinical data / records <span>existing</span></div><div class="row">Discharge intent <span>input</span></div><div class="row highlight">Obligations + evidence + exceptions <span>continuum</span></div><div class="row">Resolution workflow <span>output</span></div></div></div>
+</div></div></section>
+
+<section class="section" id="work"><div class="wrap reveal">
+<div class="kicker">06 / HOW WE'D WORK TOGETHER</div><h2>You bring the product. I'll find the gap.</h2>
+<p class="sectionIntro">If your health-tech product already owns part of the clinical journey, I examine what happens after the patient leaves it. This is a focused Post-Discharge Product Audit using the Continuum framework to investigate where care continuity breaks down inside the product and the workflow around it.</p>
+
+<div class="cards">
+<article class="card"><div class="num">01 / PRODUCT + JOURNEY REVIEW</div><h3>Start with what already exists.</h3><p>I review the relevant product experience, post-discharge workflow, and patient journey your team wants examined. I'm looking for the point where "the system knows" becomes "the system assumes."</p></article>
+<article class="card"><div class="num">02 / CONTINUUM AUDIT</div><h3>Trace what happens after the encounter.</h3><p>I work the journey through:<br><span style="font-family:var(--mono)">Intent → Obligation → Evidence → Exception → Review → Resolution</span></p><p style="margin-top:10px">For each significant care obligation, I examine:</p><ul style="margin:10px 0 0;padding-left:16px;font-size:11.5px;line-height:1.7;color:var(--muted)"><li>What your product represents</li><li>What happens outside the product</li><li>What evidence comes back</li><li>Where visibility is lost</li><li>Where ownership becomes unclear</li><li>What happens when the expected path breaks</li></ul></article>
+<article class="card"><div class="num">03 / GAP REPORT</div><h3>See exactly where the journey breaks.</h3><p>You receive a structured analysis of the gaps identified during the audit.</p><p style="margin-top:10px">Not:<br>"The experience could be improved."</p><p style="margin-top:10px">But:<br>Here is where the journey breaks. Here is why it breaks. Here is what your product currently knows. Here is what it cannot see. Here is what needs to change.</p></article>
+<article class="card"><div class="num">04 / PRODUCT DIRECTIONS</div><h3>Know what is worth changing.</h3><p>I translate the findings into specific product opportunities.</p><p style="margin-top:10px">That might mean changing an existing flow, introducing a new capability, strengthening an underlying workflow, creating a clearer exception path — or determining that nothing needs to be built yet.</p><p style="margin-top:10px">The goal is not to generate a longer feature backlog. It is to identify the right intervention.</p></article>
+</div>
+
+<div class="kicker" style="margin-top:64px">WHAT YOU LEAVE WITH</div>
+<div class="cards">
+<article class="card"><div class="num">01</div><h3>A mapped post-discharge journey</h3><p>A clear view of what happens beyond the clinical encounter and where your product currently sits within that journey.</p></article>
+<article class="card"><div class="num">02</div><h3>A documented set of continuity gaps</h3><p>The specific points where visibility, evidence, ownership, or follow-through breaks down.</p></article>
+<article class="card"><div class="num">03</div><h3>A gap-by-gap analysis</h3><p>What your product knows, what it doesn't know, and the consequence of that gap.</p></article>
+<article class="card"><div class="num">04</div><h3>Prioritised product opportunities</h3><p>The areas where intervention is worth exploring — rather than simply adding more features.</p></article>
+<article class="card"><div class="num">05</div><h3>Concrete design directions</h3><p>A clear starting point for your product and design team to decide what to change, explore, or build next.</p></article>
+</div>
+
+<div class="solutionCta">
+  <div>
+    <strong>The point isn't to give you more things to build.</strong>
+    <p>It's to make sure you understand the problem before you build the solution.</p>
+  </div>
+  <div style="display:flex;gap:14px;flex-wrap:wrap">
+    <a class="btn primary" href="https://calendly.com/emmanuellaoseni66/30min" target="_blank" rel="noopener noreferrer">Book a call →</a>
+  </div>
+</div>
+</div></section>
+
+
+<section class="section thesis"><div class="wrap"><div class="thesisBox reveal"><div><div class="kicker">NEXT STEP</div><h3>What happens after your patient leaves?</h3><p>Your product already owns the clinical encounter. I help you examine what happens next — where follow-through gets lost, where ownership becomes unclear, and where your system stops seeing the journey.</p></div><div class="actions"><a class="btn primary" href="https://www.linkedin.com/in/emmanuella-oseni-aa051a295" target="_blank" rel="noopener noreferrer">Request a Post-Discharge Product Audit →</a><a class="btn secondary" href="https://product.emmanuellaoseni.com" target="_blank" rel="noopener noreferrer">View product specifications →</a></div></div></div></section>
+
+
+</main>
+
+<footer><div class="wrap foot"><div><div class="footBrand">Continuum</div><p>Post-discharge product intelligence for health-tech teams. Continuum is a product concept and proof of the thinking behind my audit approach.</p></div><div class="footlinks"><a href="#gap">The gap</a><a href="#engine">Technical thesis</a><a href="https://product.emmanuellaoseni.com" target="_blank" rel="noopener noreferrer">Specifications</a><a href="https://www.linkedin.com/in/emmanuella-oseni-aa051a295" target="_blank" rel="noopener noreferrer">Contact ↗</a></div></div></footer>
+
+
+</body>
+</html>
